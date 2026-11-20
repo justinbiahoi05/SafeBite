@@ -1,73 +1,54 @@
-# SafeBite - Food Ingredient Analyzer
+# SafeBite — Food Ingredient Analysis Prototype
 
-## 1. Project Overview
-SafeBite is a mobile application designed to help users understand food labels instantly. By using the smartphone camera, the app scans ingredient lists, identifies harmful additives (E-numbers), and alerts users about potential allergens or health risks based on their personal profiles.
+> Academic mobile application project exploring ingredient recognition through OCR and AI-assisted analysis.
 
-### Target Users:
-- People with food allergies (Peanut, Lactose, Gluten, etc.).
-- Individuals with chronic diseases (Diabetes, Hypertension).
-- Health-conscious consumers and parents.
+**Reported stack:** Flutter · Dart · OCR / Google ML Kit · Firebase · TensorFlow Lite (model integration to verify)
 
----
+## Overview
 
-## 2. Key Features
-- **Smart Ingredient Scanner:** Real-time OCR to extract text from food packaging.
-- **AI Analysis:** Classifies ingredients into Safe, Caution, or Harmful.
-- **Personal Health Profile:** Customized alerts for specific allergies or diets.
-- **Safety History:** Save and review previously scanned products.
+SafeBite investigates how a mobile app can help users inspect food-ingredient information from product labels. The project combines a Flutter interface, optical character recognition (OCR), and an AI-related analysis workflow.
 
----
+**Project status:** Academic team project / prototype. Implemented behavior, trained models, and personalized advisory features must be verified against the current source before being described as fully delivered.
 
-## 3. Technology Stack
-- **Frontend:** Flutter (Dart)
-- **OCR Engine:** Google ML Kit (On-device)
-- **AI Analysis:** TensorFlow Lite
-- **Backend & DB:** Firebase (Authentication & Firestore)
-- **Design:** Figma
+## Scope
 
----
+- Capture or select product-label images in a mobile UI.
+- Extract ingredient text with OCR as part of the intended workflow.
+- Explore ingredient classification and food-information presentation.
+- Investigate Firebase-backed app data and optional on-device ML components.
 
-## 4. Team Members & Roles
-| Name | Role | Primary Tasks |
-| :--- | :--- | :--- |
-| **Duy** | Frontend | Flutter Architecture, Camera & ML Kit Integration |
-| **Huy** | Project Manager & AI Specialist | Data Collection, AI Training |
-| **Hoang** | Backend Developer | Firebase Setup, API Integration, User Data Management |
-| **Dat** | UI/UX & QA | Design Wireframes, Testing, Documentation |
+## Intended processing flow
 
----
+```mermaid
+flowchart LR
+    IMG[Product label photo] --> OCR[OCR text extraction]
+    OCR --> PARSE[Ingredient text processing]
+    PARSE --> ANALYSIS[Analysis / classification workflow]
+    ANALYSIS --> UI[Flutter result screen]
+```
 
-## 5. Work Breakdown Structure (WBS) - Semester Timeline
+This is a **project workflow overview**, not a claim that every stage is operational in the latest commit.
 
-### Week 1: Initialization 
-- Project proposal & Team alignment.
-- Tech stack selection & GitHub setup.
-- Initial UI/UX Wireframes.
+## Current code and setup
 
-### Week 2 - 3: Core Development
-- Flutter Camera & OCR (Google ML Kit) implementation.
-- Ingredient Database collection (E-numbers, Allergens).
-- Firebase Authentication setup.
+See the [repository](https://github.com/justinbiahoi05/SafeBite) for the Flutter source and any actual setup instructions. Before running:
 
-### Week 4: AI Integration
-- Connect OCR text with AI analysis engine.
-- Build Personal Profile and Health Alert logic.
+1. Check the project's `pubspec.yaml` and platform configuration.
+2. Configure Firebase only if the code path currently uses it; do not commit live keys or service credentials.
+3. Run `flutter pub get` and `flutter run` from the directory containing the Flutter app.
+4. Validate OCR extraction and analysis on a small, documented test set before claiming accuracy.
 
-### Week 5: Finalization
-- UI/UX Refinement & Animations.
-- Testing (Unit test & User Acceptance Test).
-- Final Presentation.
+## Evidence to add
 
----
+- Screenshots of image input, detected ingredients and result states.
+- A table distinguishing **implemented**, **experimental**, and **planned** features.
+- Model/dataset provenance, evaluation methodology and limitations.
+- Clear attribution of each team member's contributions.
 
-## 6. Repository Structure
-- `/mobile_app`: Flutter source code.
-- `/ai_backend`: AI logic and data processing scripts.
-- `/docs`: Meeting minutes, UI designs, and project reports.
+## Limitations
 
----
+OCR performance depends on image quality, lighting, language and label formatting. AI-generated ingredient assessments should not be represented as medical or allergy-safety guarantees without robust validation.
 
-## 7. Communication Plan
-- **Primary Tools:** Google Meet (Weekly Meetings), Messenger (Daily Chat).
-- **Task Management:** GitHub Projects (Kanban Board).
-- **Meeting Frequency:** Twice a week (Tuesday & Saturday).
+## Project context
+
+Academic team project. No course report or current source-code inspection was available for this draft, so feature-delivery claims are deliberately conservative.
