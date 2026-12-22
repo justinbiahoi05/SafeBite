@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="#preview">Screens</a> ·
   <a href="#features">Features</a> ·
   <a href="#how-it-works">Workflow</a> ·
   <a href="#getting-started">Getting started</a> ·
@@ -27,6 +28,29 @@ Firebase authentication and data services, and remote AI integrations.
 > [!NOTE]
 > Academic team prototype. The source contains these components; end-to-end behavior,
 > model accuracy and supported devices still need runtime validation.
+
+<a id="preview"></a>
+
+## 🌿 From a label to a scan history
+
+Sample ingredients and a fictional scan history illustrate the interface. The displayed results are examples and carry no health or allergy assurance.
+
+<table>
+  <tr>
+    <td align="center" width="20%"><a href=".github/assets/intro.png"><img src=".github/assets/intro.png" alt="Scanning guide" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/review.png"><img src=".github/assets/review.png" alt="Review ingredients" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/detail.png"><img src=".github/assets/detail.png" alt="Scan details" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/insights.png"><img src=".github/assets/insights.png" alt="Weekly trends" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/chat.png"><img src=".github/assets/chat.png" alt="AI assistant" width="170"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Scanning guide</b></sub></td>
+    <td align="center"><sub><b>Review ingredients</b></sub></td>
+    <td align="center"><sub><b>Scan details</b></sub></td>
+    <td align="center"><sub><b>Weekly trends</b></sub></td>
+    <td align="center"><sub><b>AI assistant</b></sub></td>
+  </tr>
+</table>
 
 <a id="features"></a>
 
