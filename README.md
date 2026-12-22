@@ -1,54 +1,112 @@
-# SafeBite — Food Ingredient Analysis Prototype
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="SafeBite: Food label scanning and ingredient analysis prototype" width="100%">
+</p>
 
-> Academic mobile application project exploring ingredient recognition through OCR and AI-assisted analysis.
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square" alt="Flutter">
+  <img src="https://img.shields.io/badge/OCR-ML_Kit-4285F4?style=flat-square" alt="OCR with ML Kit">
+  <img src="https://img.shields.io/badge/ML-TensorFlow_Lite-A3CE63?style=flat-square" alt="TensorFlow Lite">
+  <img src="https://img.shields.io/badge/Status-academic_prototype-6B7280?style=flat-square" alt="Academic prototype">
+</p>
 
-**Reported stack:** Flutter · Dart · OCR / Google ML Kit · Firebase · TensorFlow Lite (model integration to verify)
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#how-it-works">Workflow</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#project-structure">Source</a>
+</p>
 
-## Overview
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=flutter,dart,firebase,tensorflow" alt="Technology stack: flutter,dart,firebase,tensorflow">
+</p>
 
-SafeBite investigates how a mobile app can help users inspect food-ingredient information from product labels. The project combines a Flutter interface, optical character recognition (OCR), and an AI-related analysis workflow.
+**SafeBite** explores food-label scanning with Flutter, OCR and ingredient analysis.
+The source includes camera and barcode services, a bundled TensorFlow Lite model,
+Firebase authentication and data services, and remote AI integrations.
 
-**Project status:** Academic team project / prototype. Implemented behavior, trained models, and personalized advisory features must be verified against the current source before being described as fully delivered.
+> [!NOTE]
+> Academic team prototype. The source contains these components; end-to-end behavior,
+> model accuracy and supported devices still need runtime validation.
 
-## Scope
+<a id="features"></a>
 
-- Capture or select product-label images in a mobile UI.
-- Extract ingredient text with OCR as part of the intended workflow.
-- Explore ingredient classification and food-information presentation.
-- Investigate Firebase-backed app data and optional on-device ML components.
+## ✨ Features
 
-## Intended processing flow
+| Area | In the source |
+| --- | --- |
+| 📷 **Capture** | Camera and image selection for product labels |
+| 🔎 **Read** | ML Kit text recognition and barcode scanning services |
+| 🧠 **Analyze** | Bundled model, vocabulary and labels, plus ingredient-processing logic |
+| 💬 **Ask** | Groq and Gemini service integrations |
+| 🗂️ **Review** | Scan history, result screens and a personal dashboard |
+| 👤 **Account** | Firebase authentication, profile and storage services |
+
+<a id="how-it-works"></a>
+
+## 🧭 How it works
 
 ```mermaid
 flowchart LR
-    IMG[Product label photo] --> OCR[OCR text extraction]
-    OCR --> PARSE[Ingredient text processing]
-    PARSE --> ANALYSIS[Analysis / classification workflow]
-    ANALYSIS --> UI[Flutter result screen]
+  A["Capture a label"] --> B["Extract text<br/>or scan a barcode"]
+  B --> C["Ingredient analysis"]
+  C --> D["Read the result"]
+  D --> E["Review scan history"]
 ```
 
-This is a **project workflow overview**, not a claim that every stage is operational in the latest commit.
+This is the intended product flow. Local model inference and remote AI are separate
+components; a bundled model does not make the entire app offline.
 
-## Current code and setup
+<a id="getting-started"></a>
 
-See the [repository](https://github.com/justinbiahoi05/SafeBite) for the Flutter source and any actual setup instructions. Before running:
+## 🚀 Getting started
 
-1. Check the project's `pubspec.yaml` and platform configuration.
-2. Configure Firebase only if the code path currently uses it; do not commit live keys or service credentials.
-3. Run `flutter pub get` and `flutter run` from the directory containing the Flutter app.
-4. Validate OCR extraction and analysis on a small, documented test set before claiming accuracy.
+The Flutter project lives in [`mobile_app/`](mobile_app/), not the repository root.
+Check its [dependencies and SDK constraint](mobile_app/pubspec.yaml) first.
 
-## Evidence to add
+1. Configure Firebase for the device you intend to use; see
+   [`firebase_options.dart`](mobile_app/lib/firebase_options.dart).
+2. Supply your own remote AI configuration. The current `GroqService` references
+   `Secrets.groqApiKey` without importing or defining `Secrets`; resolve that local
+   configuration dependency before compiling. Do not commit API keys.
+3. From the app directory, install dependencies and select a device:
 
-- Screenshots of image input, detected ingredients and result states.
-- A table distinguishing **implemented**, **experimental**, and **planned** features.
-- Model/dataset provenance, evaluation methodology and limitations.
-- Clear attribution of each team member's contributions.
+```sh
+cd mobile_app
+flutter pub get
+flutter run -d <device-id>
+```
 
-## Limitations
+These are setup steps, not a claim that the current checkout builds unchanged.
 
-OCR performance depends on image quality, lighting, language and label formatting. AI-generated ingredient assessments should not be represented as medical or allergy-safety guarantees without robust validation.
+<details>
+<summary>Development checks</summary>
 
-## Project context
+Run from `mobile_app/` after configuring the app:
 
-Academic team project. No course report or current source-code inspection was available for this draft, so feature-delivery claims are deliberately conservative.
+```sh
+flutter analyze
+flutter test
+```
+
+The bundled assets are declared in `pubspec.yaml`. Keep model evaluation results
+separate from UI checks and test the full OCR flow on representative label images.
+
+</details>
+
+<a id="project-structure"></a>
+
+## 🏗️ Project structure
+
+| Path | Contents |
+| --- | --- |
+| [`mobile_app/lib/main.dart`](mobile_app/lib/main.dart) | Firebase setup, dependency injection and app entry point |
+| [`mobile_app/lib/src/modules/`](mobile_app/lib/src/modules/) | Onboarding, authentication, scanning, results and home screens |
+| [`mobile_app/lib/src/core/data/remote/services/`](mobile_app/lib/src/core/data/remote/services/) | OCR, barcode, AI, history and profile services |
+| [`mobile_app/assets/ai/`](mobile_app/assets/ai/) | TensorFlow Lite model, vocabulary, labels and ingredient data |
+
+## 🚧 Limitations
+
+OCR depends on lighting, image quality, language and label formatting. Ingredient
+assessments are experimental and are not medical advice or an allergy-safety guarantee.
+Model provenance, evaluation results and individual team contributions should be
+documented before making performance or ownership claims.
