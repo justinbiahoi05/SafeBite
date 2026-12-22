@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">SafeBite</title>
+<desc id="desc">Scan a label. Explore its ingredients.</desc>
+<defs>
+<linearGradient id="back" x2="1" y2=".45"><stop stop-color="#11261c"/><stop offset="1" stop-color="#090f1e"/></linearGradient>
+<linearGradient id="paint" x2=".8" y2="1"><stop stop-color="#c6f46b"/><stop offset="1" stop-color="#2cc887"/></linearGradient>
+<linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#11261c"/><stop offset="1" stop-color="#101928"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#2cc887" stop-opacity=".46"/><stop offset="1" stop-color="#2cc887" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c6f46b" opacity=".22"/></pattern>
+<clipPath id="r"><rect width="1200" height="320" rx="24"/></clipPath>
+</defs>
+<style>
+@keyframes drift{50%{transform:translateY(-9px)}}
+@keyframes pulse{50%{opacity:.46}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes level{50%{transform:scaleY(.45)}}
+@keyframes scan{0%,100%{transform:translateY(-72px)}50%{transform:translateY(72px)}}
+.drift{animation:drift 5s ease-in-out infinite}.pulse{animation:pulse 2.6s ease-in-out infinite}.scan{animation:scan 4s ease-in-out infinite}.orbit{animation:orbit 38s linear infinite}
+.wave,.grow{transform-box:fill-box;transform-origin:center;animation:level 1.7s ease-in-out infinite}.grow{transform-origin:center bottom;animation-duration:4s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#r)" font-family="'Segoe UI',Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="320" rx="0" fill="url(#back)" stroke="none" /><circle cx="931" cy="159" r="358" fill="url(#light)" stroke="none" stroke-width="1" /><rect x="650" y="0" width="550" height="320" rx="0" fill="url(#dots)" stroke="none" />
+<g transform="translate(924 160)"><circle cx="0" cy="0" r="192" fill="none" stroke="#c6f46b" stroke-width="1" opacity=".2"/><circle cx="0" cy="0" r="238" fill="none" stroke="#c6f46b" stroke-width="1" opacity=".2"/><path d="M-194 -85h12m-6 -6v12" fill="none" stroke="#c6f46b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M184 85h12m-6 -6v12" fill="none" stroke="#c6f46b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-167 106h12m-6 -6v12" fill="none" stroke="#c6f46b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M149 -107h12m-6 -6v12" fill="none" stroke="#c6f46b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M204 -22h12m-6 -6v12" fill="none" stroke="#c6f46b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-122 -52v-47h48M74 -99h48v47M122 52v47H74M-74 99h-48v-47" fill="none" stroke="#c6f46b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M-45 50Q-99 -42 65 -68Q88 72 -45 50Z" fill="url(#paint)" stroke="#c6f46b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-67 70L33 -31M-17 19v-36M-3 4h36" fill="none" stroke="#0b1320" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><g class="scan"><rect x="-149" y="-2" width="298" height="4" rx="2" fill="#f7faff" stroke="none" /><rect x="-149" y="-9" width="298" height="18" rx="6" fill="#c6f46b" stroke="none" opacity=".16"/></g><g class="drift"><circle cx="119" cy="69" r="34" fill="url(#glass)" stroke="#c6f46b" stroke-width="2" /><path d="M104 70l10 10 20-24" fill="none" stroke="#c6f46b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+<rect x="62" y="67" width="26" height="6" rx="3" fill="#c6f46b" stroke="none" /><text x="102" y="75" font-size="15" fill="#c6f46b" font-weight="700" letter-spacing="3">MOBILE   /   FOOD LABELS</text>
+<text x="58" y="174" font-size="69" fill="#f7faff" font-weight="700" letter-spacing="-2">SafeBite</text>
+<text x="63" y="226" font-size="24" fill="#d3dde8" font-weight="400" >Scan a label. Explore its ingredients.</text>
+</g></svg>
