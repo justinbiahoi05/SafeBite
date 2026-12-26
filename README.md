@@ -84,23 +84,55 @@ components; a bundled model does not make the entire app offline.
 
 ## 🚀 Getting started
 
-The Flutter project lives in [`mobile_app/`](mobile_app/), not the repository root.
-Check its [dependencies and SDK constraint](mobile_app/pubspec.yaml) first.
-
-1. Configure Firebase for the device you intend to use; see
-   [`firebase_options.dart`](mobile_app/lib/firebase_options.dart).
-2. Supply your own remote AI configuration. The current `GroqService` references
-   `Secrets.groqApiKey` without importing or defining `Secrets`; resolve that local
-   configuration dependency before compiling. Do not commit API keys.
-3. From the app directory, install dependencies and select a device:
+These steps target Android. Install Flutter with Dart 3.9 or later in the Dart
+3.x series, as required by [`pubspec.yaml`](mobile_app/pubspec.yaml). Set up the
+Android SDK and start an emulator or connect a device running Android 8.0
+(API 26) or later.
 
 ```sh
+git clone https://github.com/justinbiahoi05/SafeBite.git
+cd SafeBite
 cd mobile_app
+flutter doctor
 flutter pub get
-flutter run -d <device-id>
 ```
 
-These are setup steps, not a claim that the current checkout builds unchanged.
+### Configure Firebase
+
+Create or select a Firebase project you can manage. Enable Email/Password in
+Firebase Authentication, and set up Cloud Firestore and Cloud Storage for profiles
+and scan history. To test Google sign-in, enable the Google provider and register
+the Android debug signing certificate's SHA-1 in Firebase.
+
+Install the Firebase CLI and FlutterFire CLI using the
+[Firebase setup guide](https://firebase.google.com/docs/flutter/setup). Run these
+commands from `mobile_app/` and select your own project:
+
+```sh
+firebase login
+flutterfire configure --platforms=android
+```
+
+Check that `lib/firebase_options.dart` and `android/app/google-services.json`
+point to the same Firebase project and that the Android app registration uses
+the package name `com.example.mobile_app`.
+
+### Configure Groq and run the app
+
+The current checkout references `Secrets.groqApiKey` in the
+[registered service](mobile_app/lib/src/core/data/remote/services/groq_service.dart)
+and in a [second service file](mobile_app/lib/services/groq_service.dart).
+For local development, replace both references in your working copy with
+`const String.fromEnvironment('GROQ_API_KEY')`. Keep API keys out of Git and use
+this configuration only for local testing.
+
+```sh
+flutter devices
+flutter run -d "DEVICE_ID" --dart-define="GROQ_API_KEY=YOUR_GROQ_API_KEY"
+```
+
+Replace `DEVICE_ID` with the Android device ID from `flutter devices` and
+`YOUR_GROQ_API_KEY` with your development key.
 
 <details>
 <summary>Development checks</summary>
